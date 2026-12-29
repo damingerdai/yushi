@@ -19,9 +19,12 @@ original content and language.
 apps/
   cli/           # @yushi/cli: command-line entry point
   portal/        # @yushi/portal: Next.js web app with Tailwind CSS and shadcn/ui
+  bot/           # @yushi/bot: Teams code-review bot
 packages/
   core/          # @yushi/core: Mastra agent, DeepSeek configuration, and Git tools
   github/        # @yushi/github: reusable public GitHub PR client
+  diff/          # @yushi/diff: shared unified diff parser
+  review/        # @yushi/review: platform-neutral review workflow
   ui/            # @yushi/ui: shared shadcn/ui components based on Base UI
 tsconfig.json    # Shared TypeScript configuration
 turbo.json       # Task dependencies and cache configuration
@@ -114,6 +117,10 @@ Portal imports it through `workspace:*` and handles diff parsing and HTTP respon
 See [packages/github/README.md](packages/github/README.md) for its API and options.
 
 Run parser, Server Action, and GitHub library checks with `bun test tests packages/github`.
+
+## Teams Bot
+
+YuShi can also review public GitHub PR diffs via Microsoft Teams: send a link in a personal chat or mention the bot in a group or channel. The bot uses a separate review agent and returns actionable findings; it never modifies the PR. See [Bot setup and limits](apps/bot/README.md).
 
 ## Checks and builds
 
