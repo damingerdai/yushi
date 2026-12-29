@@ -1,6 +1,10 @@
 import { afterAll, expect, mock, test } from "bun:test";
 
-// Actions receive server-owned headers from Next's request context.
+// Actions receive server-owned auth and headers from Next's request context.
+const auth = mock(
+  async (): Promise<{ userId: string | null }> => ({ userId: "test-user" }),
+);
+mock.module("@clerk/nextjs/server", () => ({ auth }));
 mock.module("next/headers", () => ({ headers: async () => new Headers() }));
 const { generateCommitMessageAction, loadPullRequestAction } = await import(
   "../apps/portal/src/app/actions"
@@ -11,6 +15,18 @@ const originalKey = process.env.DEEPSEEK_API_KEY;
 afterAll(() => {
   if (originalKey === undefined) delete process.env.DEEPSEEK_API_KEY;
   else process.env.DEEPSEEK_API_KEY = originalKey;
+});
+
+test("signed-out requests cannot call either protected action", async () => {
+  auth.mockResolvedValueOnce({ userId: null });
+  expect(await generateCommitMessageAction(diff)).toEqual({
+    ok: false,
+    error: "Please sign in to continue.",
+  });
+  auth.mockResolvedValueOnce({ userId: null });
+  expect(
+    await loadPullRequestAction("https://github.com/example/repo/pull/1"),
+  ).toEqual({ ok: false, error: "Please sign in to continue." });
 });
 
 test("actions reject invalid and oversized input before external access", async () => {

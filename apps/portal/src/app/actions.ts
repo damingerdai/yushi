@@ -1,5 +1,6 @@
 "use server";
 
+import { auth } from "@clerk/nextjs/server";
 import {
   buildCommitPrompt,
   commitOptionsSchema,
@@ -17,6 +18,8 @@ type ActionResult<T> =
 export async function loadPullRequestAction(
   url: unknown,
 ): Promise<ActionResult<Awaited<ReturnType<typeof fetchPublicPullRequest>>>> {
+  if (!(await auth()).userId)
+    return { ok: false, error: "Please sign in to continue." };
   const limited = await checkRateLimit("pull-request", await headers());
   if (limited) return { ok: false, ...limited };
   if (typeof url !== "string" || url.length > 2048)
@@ -46,6 +49,8 @@ export async function generateCommitMessageAction(
   diff: unknown,
   options: unknown = {},
 ): Promise<ActionResult<{ message: string }>> {
+  if (!(await auth()).userId)
+    return { ok: false, error: "Please sign in to continue." };
   const limited = await checkRateLimit("commit-message", await headers());
   if (limited) return { ok: false, ...limited };
   let parsed: ReturnType<typeof parseDiff>;

@@ -3,11 +3,16 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"],
+      "env": ["CLERK_SECRET_KEY", "NEXT_PUBLIC_CLERK_*"]
     },
     "dev": {
       "persistent": true,
-      "passThroughEnv": ["DEEPSEEK_API_KEY"]
+      "passThroughEnv": [
+        "$TURBO_EXTENDS$",
+        "CLERK_SECRET_KEY",
+        "NEXT_PUBLIC_CLERK_*"
+      ]
     }
   }
 }

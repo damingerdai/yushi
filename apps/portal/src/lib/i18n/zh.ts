@@ -120,6 +120,7 @@ export const zh: Record<string, string> = {
     "AI 生成失败，请稍后重试或检查服务端模型配置。",
   incomplete: "不完整",
   Language: "语言",
+  "Please sign in to continue.": "请登录后继续。",
   "Sign in": "登录",
   "Sign up": "注册",
   "Yushi home": "Yushi 首页",
