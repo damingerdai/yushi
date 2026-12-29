@@ -1,0 +1,23 @@
+{
+  "name": "@yushi/bot",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --cwd ../.. apps/bot/src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@microsoft/teams.apps": "2.3.1",
+    "@microsoft/teams.api": "2.3.1",
+    "@yushi/core": "workspace:*",
+    "@yushi/github": "workspace:*",
+    "@yushi/review": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^7"
+  }
+}
