@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 import { LocaleProvider } from "@/components/locale-provider";
+import { clerkAuthPaths } from "@/lib/clerk-config";
 import { LOCALE_COOKIE, normalizeLocale, translate } from "@/lib/i18n";
 import "./globals.css";
 
@@ -27,6 +28,9 @@ export default async function RootLayout({
     <html lang={locale} className="h-full antialiased">
       <body className="min-h-full font-sans">
         <ClerkProvider
+          {...clerkAuthPaths}
+          signInFallbackRedirectUrl="/"
+          signUpFallbackRedirectUrl="/"
           appearance={{
             variables: {
               colorPrimary: "oklch(0.205 0 0)",
